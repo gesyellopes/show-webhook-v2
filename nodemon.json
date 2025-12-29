@@ -1,0 +1,11 @@
+{
+  "watch": ["src"],
+  "ext": "js,json",
+  "ignore": [
+    "node_modules",
+    ".git",
+    ".env",
+    "package-lock.json"
+  ],
+  "legacyWatch": true
+}
