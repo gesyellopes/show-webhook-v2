@@ -91,7 +91,12 @@ router.post("/webhook", async (req, res) => {
     // 4) Autorização: whitelist OU tabela
     let allowedRow = null;
 
-    const bypassDB = isAllowedByWhitelist(rawNumber, senderWithNine);
+    //const bypassDB = isAllowedByWhitelist(rawNumber, senderWithNine);
+    //Todo números na whitelist
+    const bypassDB = true;
+    allowedRow = { id: null, user_id: null, bypass: true };
+
+    /*
 
     if (!bypassDB) {
       allowedRow = await isAllowedByDB(rawNumber, senderWithNine);
@@ -114,6 +119,8 @@ router.post("/webhook", async (req, res) => {
       // Então deixo como um "pseudo allowedRow"
       allowedRow = { id: null, user_id: null, bypass: true };
     }
+
+    */
 
     // 5) Baixa mídia
     const imageDownload = await downloadMedia({
