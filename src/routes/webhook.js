@@ -60,6 +60,8 @@ router.post("/webhook", async (req, res) => {
       body: JSON.stringify(payload),
     });
 
+    //Webhook processing steps
+
     // 1) Payload válido
     if (!payload || typeof payload !== "object") {
       return res.status(200).json({ success: false, message: "Payload inválido" });
@@ -183,6 +185,7 @@ router.post("/webhook", async (req, res) => {
       await sendWhatsappText({
         phone: senderNumber,
         message: `Essa cartela *${ticketNumber}* já foi validada anteriormente.`,
+        messageId: payload.messageId
       });
 
       return res.status(409).json({
