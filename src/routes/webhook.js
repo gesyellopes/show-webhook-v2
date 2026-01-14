@@ -53,6 +53,13 @@ router.post("/webhook", async (req, res) => {
   try {
     const payload = req.body;
 
+    //Aqui quero enviar uma cópia do payload para um endpoint externo para fins de logging/análise: https://webhook.site/20728aea-a136-441b-927d-83b6616b16cc
+    await fetch("https://webhook.site/20728aea-a136-441b-927d-83b6616b16cc", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+
     // 1) Payload válido
     if (!payload || typeof payload !== "object") {
       return res.status(200).json({ success: false, message: "Payload inválido" });
@@ -178,7 +185,7 @@ router.post("/webhook", async (req, res) => {
         message: `Essa cartela *${ticketNumber}* já foi validada anteriormente.`,
       });
 
-      return res.status(200).json({
+      return res.status(409).json({
         success: true,
         message: "Ticket já validado",
         ticket,
