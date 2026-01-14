@@ -148,7 +148,7 @@ router.post("/webhook", async (req, res) => {
     const ticketResult = await readTicket(imageDownload.fileName);
 
     if (!ticketResult?.success) {
-      await sendWhatsappText({ phone: senderNumber, message: "Erro na leitura do QRCode" });
+      await sendWhatsappText({ phone: senderNumber, message: "Erro na leitura do QRCode", messageId: payload.messageId });
       return res.status(200).json({ success: false, message: "Erro na leitura do QRCode" });
     }
 
@@ -170,7 +170,8 @@ router.post("/webhook", async (req, res) => {
     if (!ticket) {
       await sendWhatsappText({
         phone: senderNumber,
-        message: `Não encontrei a cartela *${ticketNumber}* no sistema. Fale com o coordenador.`,
+        message: `Não encontrei essa cartela no sistema. Fale com o coordenador.`,
+        messageId: payload.messageId
       });
 
       return res.status(200).json({
@@ -230,6 +231,7 @@ router.post("/webhook", async (req, res) => {
     await sendWhatsappText({
       phone: senderNumber,
       message: `O canhoto foi processado com sucesso! E a cartela *${ticketNumber}* já está concorrendo!`,
+      messageId: payload.messageId
     });
 
     return res.status(200).json({
