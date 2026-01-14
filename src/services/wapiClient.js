@@ -77,7 +77,7 @@ async function requestWapi(pathname, { method = "GET", body } = {}) {
   return data;
 }
 
-export async function sendWhatsappText({ phone, message, messageId, delayMessage = 15 }) {
+export async function sendWhatsappText({ phone, message, messageId, delayMessage = 5 }) {
   if (!phone) throw new Error("phone é obrigatório");
   if (!message) throw new Error("message é obrigatório");
 
